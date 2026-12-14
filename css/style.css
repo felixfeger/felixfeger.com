@@ -222,7 +222,7 @@ html.menu-locked body {
 .site-header.menu-open > .wrap {
   flex: none;
   width: 100%;
-  height: 80px;
+  height: 64px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -237,8 +237,8 @@ html.menu-locked body {
 .menu-open .menu-toggle span::before,
 .menu-open .menu-toggle span::after {
   top: 0;
-  width: 30px;
-  left: -5px;
+  width: 24px;
+  left: -2px;
 }
 
 .menu-open .menu-toggle span::before {
@@ -255,29 +255,19 @@ html.menu-locked body {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  padding: 24px 24px calc(24px + env(safe-area-inset-bottom, 0px));
+  padding: 16px 24px calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 .nav-mobile a {
   flex: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: 68px;
-  padding: 0 8px;
+  min-height: 48px;
+  padding: 0 10px;
   color: var(--ink);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.45rem;
-}
-
-.nav-mobile a::after {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-top: 2.5px solid currentColor;
-  border-right: 2.5px solid currentColor;
-  transform: rotate(45deg);
+  font-size: 1.1rem;
 }
 
 .nav-mobile a:hover {
@@ -288,22 +278,14 @@ html.menu-locked body {
   background: var(--bg-raised);
 }
 
-.nav-mobile a[aria-current="page"]::after {
-  display: none;
-}
-
 .nav-mobile a.nav-mobile-cta {
   margin-top: auto;
   justify-content: center;
-  min-height: 56px;
+  min-height: 46px;
   border-radius: 999px;
   background: var(--teal);
   color: var(--on-teal);
-  font-size: 1.15rem;
-}
-
-.nav-mobile a.nav-mobile-cta::after {
-  display: none;
+  font-size: 1rem;
 }
 
 @media (max-width: 720px) {
