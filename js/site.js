@@ -430,6 +430,14 @@ window.SITE = {
 
     var mobile = buildNav("nav-mobile", "Mobile");
 
+    // The Contact page becomes the big button at the bottom of the menu.
+    var contact = mobile.querySelector('a[href="contact.html"]');
+
+    if (contact) {
+      contact.className = "nav-mobile-cta";
+      contact.textContent = "Contact Me";
+    }
+
     wrap.appendChild(logoLink);
     wrap.appendChild(desktop);
     wrap.appendChild(toggle);
@@ -437,19 +445,42 @@ window.SITE = {
     header.appendChild(wrap);
     header.appendChild(mobile);
 
-    // Mobile menu open / close.
-    toggle.addEventListener("click", function () {
+    // Mobile menu open / close. While open, the header fills the screen.
+    function setMenu(open) {
 
-      var open = mobile.classList.toggle("open");
+      header.classList.toggle("menu-open", open);
+      document.documentElement.classList.toggle("menu-locked", open);
 
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 
+    }
+
+    toggle.addEventListener("click", function () {
+      setMenu(!header.classList.contains("menu-open"));
     });
 
     Array.prototype.forEach.call(mobile.children, function (a) {
       a.addEventListener("click", function () {
-        mobile.classList.remove("open");
+        setMenu(false);
       });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && header.classList.contains("menu-open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    // Close if the window grows to desktop size, or when returning
+    // to this page with the Back button.
+    window.matchMedia("(min-width: 721px)").addEventListener("change", function (e) {
+      if (e.matches) setMenu(false);
+    });
+
+    window.addEventListener("pageshow", function () {
+      setMenu(false);
     });
 
     return header;
