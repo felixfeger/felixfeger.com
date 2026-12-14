@@ -200,26 +200,110 @@ p {
 
 .nav-mobile {
   display: none;
-  flex-direction: column;
-  gap: 2px;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
 }
 
-.nav-mobile.open {
+/* Full-screen mobile menu */
+html.menu-locked,
+html.menu-locked body {
+  overflow: hidden;
+}
+
+.site-header.menu-open {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
   display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  backdrop-filter: none;
+  border-bottom: 0;
+}
+
+.site-header.menu-open > .wrap {
+  flex: none;
+  width: 100%;
+  height: 80px;
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-open .menu-toggle {
+  border-color: transparent;
+}
+
+.menu-open .menu-toggle span {
+  background: transparent;
+}
+
+.menu-open .menu-toggle span::before,
+.menu-open .menu-toggle span::after {
+  top: 0;
+  width: 30px;
+  left: -5px;
+}
+
+.menu-open .menu-toggle span::before {
+  transform: rotate(45deg);
+}
+
+.menu-open .menu-toggle span::after {
+  transform: rotate(-45deg);
+}
+
+.menu-open .nav-mobile {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px calc(24px + env(safe-area-inset-bottom, 0px));
 }
 
 .nav-mobile a {
-  padding: 14px 24px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  padding: 0 8px;
   color: var(--ink);
-  font-weight: 500;
-  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+}
+
+.nav-mobile a::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-top: 2.5px solid currentColor;
+  border-right: 2.5px solid currentColor;
+  transform: rotate(45deg);
 }
 
 .nav-mobile a:hover {
-  background: var(--bg-raised);
   text-decoration: none;
+}
+
+.nav-mobile a[aria-current="page"] {
+  background: var(--bg-raised);
+}
+
+.nav-mobile a[aria-current="page"]::after {
+  display: none;
+}
+
+.nav-mobile a.nav-mobile-cta {
+  margin-top: auto;
+  justify-content: center;
+  min-height: 56px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--on-teal);
+  font-size: 1.15rem;
+}
+
+.nav-mobile a.nav-mobile-cta::after {
+  display: none;
 }
 
 @media (max-width: 720px) {
