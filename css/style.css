@@ -262,12 +262,12 @@ html.menu-locked body {
   flex: none;
   display: flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 60px;
   padding: 0 10px;
   color: var(--ink);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
 }
 
 .nav-mobile a:hover {
@@ -281,11 +281,11 @@ html.menu-locked body {
 .nav-mobile a.nav-mobile-cta {
   margin-top: auto;
   justify-content: center;
-  min-height: 46px;
+  min-height: 54px;
   border-radius: 999px;
   background: var(--teal);
   color: var(--on-teal);
-  font-size: 1rem;
+  font-size: 1.15rem;
 }
 
 @media (max-width: 720px) {
