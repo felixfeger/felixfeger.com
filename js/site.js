@@ -41,10 +41,10 @@ window.SITE = {
   //                dismissed the old message will see the new one.
 
     announcement: {
-    enabled: false,
-    id: "11-26-26",
-    text: "Monthly Site Maintenance",
-    description: "All Office of Felix Feger sites will be down on November 26 due to monthly site maintenance from 5 PM to 6 PM."
+    enabled: true,
+    id: "12-18-26",
+    text: "Happy Holidays from the Office of Felix Feger!",
+    description: "Happy Holidays! From 12/18/26 to 1/1/27 there will be no support or blog posts. Enjoy the holiday break!"
   },
 
   // ---- Navigation -----------------------------------------------------
